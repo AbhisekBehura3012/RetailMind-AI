@@ -1,16 +1,16 @@
-from src.assistant.llm_assistant import ReviewThemeSummarizer, RetailSupportChatbot
+from src.assistant.llm_assistant import ReviewThemeSummarizer
 from src.creative.marketing_generator import MarketingImageGenerator
 from src.creative.variation_video_studio import VariationAndVideoStudio
 from src.multimodal.voice_and_clip import TTSVoiceEngine, CLIPMultimodalSearch
 from src.rag.vector_store import RetailVectorStore
+from src.rag.rag_assistant import RetailRAGAssistant
 
 
 class RetailMindPlatformService:
-    """Unified Enterprise Platform Service (Days 14-18: Generation Track + Persisted RAG Vector DB)."""
+    """Unified Enterprise Platform Service (Day 19: Grounded RAG Assistant Replaces Ungrounded Chatbot)."""
 
     def __init__(self):
         self.summarizer = ReviewThemeSummarizer()
-        self.chatbot = RetailSupportChatbot()
         self.creative_studio = MarketingImageGenerator()
         self.variation_studio = VariationAndVideoStudio()
         self.voice_engine = TTSVoiceEngine()
@@ -18,12 +18,16 @@ class RetailMindPlatformService:
         self.vector_store = RetailVectorStore()
         if not self.vector_store.load():
             self.vector_store.build_and_persist()
+        self.rag_assistant = RetailRAGAssistant()
 
-    def ask_support_with_voice(self, message: str) -> dict:
-        text_reply = self.chatbot.chat(message)
-        audio_meta = self.voice_engine.speak_reply(text_reply, tag="support_voice")
+    def ask_grounded_assistant(self, question: str, doc_type: str = None) -> dict:
+        return self.rag_assistant.ask(question, doc_type=doc_type)
+
+    def ask_support_with_voice(self, question: str) -> dict:
+        rag_result = self.rag_assistant.ask(question)
+        audio_meta = self.voice_engine.speak_reply(rag_result["answer"], tag="rag_voice")
         return {
-            "text_reply": text_reply,
+            **rag_result,
             "audio_path": audio_meta["audio_path"],
             "tts_engine": audio_meta["engine"]
         }
@@ -31,14 +35,13 @@ class RetailMindPlatformService:
     def search_catalog_text(self, query: str, top_k: int = 2) -> list[dict]:
         return self.multimodal_search.search_by_text(query, top_k=top_k)
 
-    def retrieve_knowledge(self, query: str, top_k: int = 3, doc_type: str = None) -> list[dict]:
-        return self.vector_store.similarity_search(query, top_k=top_k, doc_type_filter=doc_type)
-
 
 if __name__ == "__main__":
     service = RetailMindPlatformService()
-    print("[ACTIVE SERVICE] RetailMind AI — Day 18 RAG Vector Knowledge Base Loaded\n")
+    print("[ACTIVE SERVICE] RetailMind AI ? Day 19 Grounded RAG Q&A Live\n")
 
-    hits = service.retrieve_knowledge("What is the warranty on the SmartBrew blender?", top_k=2)
-    for h in hits:
-        print(f"Rank #{h['rank']} [{h['chunk_id']}] (score={h['score']}): {h['passage']}")
+    resp = service.ask_grounded_assistant("What happens if a package has no carrier scan for over 7 business days?")
+    print("Question :", resp["question"])
+    print("Citations:", resp["citations"])
+    print("Answer   :", resp["answer"])
+    print("Passages :", len(resp["supporting_passages"]), "verified chunks returned for staff inspection.")

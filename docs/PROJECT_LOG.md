@@ -138,3 +138,7 @@ otebooks/day12_classical_nlp.ipynb\.
 ## Day 18: RAG Foundations — Vector DB & Semantic Knowledge Base
 - Built `src/rag/vector_store.py` to chunk product catalog entries and store policies/FAQs (`chunk_size=260, chunk_overlap=50`), embed passages, and persist the vector index to `models/vector_db/`.
 - Exposed `retrieve_knowledge()` in `src/service.py` and added `notebooks/day18_rag_vector_db.ipynb`.
+
+## Day 19: RAG Pipeline ? Grounded Q&A
+- Built `src/rag/rag_assistant.py` wiring the Day 18 persisted vector DB into a source-cited RAG pipeline with staff verification passages and out-of-scope abstention guardrails.
+- Replaced the Day 14 static chatbot in `src/service.py` with `RetailRAGAssistant` and added `notebooks/day19_rag_grounded_qa.ipynb`.
