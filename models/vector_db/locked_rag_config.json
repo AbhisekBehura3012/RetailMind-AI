@@ -1,0 +1,25 @@
+{
+  "selected_pipeline": "AdvancedHybridRAGAssistant",
+  "retrieval": {
+    "vector_weight": 0.55,
+    "bm25_weight": 0.45,
+    "rrf_k": 60,
+    "candidate_k": 5,
+    "final_k": 2
+  },
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "benchmark_comparison": {
+    "day19_dense_baseline": {
+      "faithfulness": 0.8275,
+      "answer_relevancy": 0.9246,
+      "context_precision": 1.0,
+      "ragas_composite_score": 0.9174
+    },
+    "day20_hybrid_reranked": {
+      "faithfulness": 0.8381,
+      "answer_relevancy": 0.9446,
+      "context_precision": 1.0,
+      "ragas_composite_score": 0.9276
+    }
+  }
+}

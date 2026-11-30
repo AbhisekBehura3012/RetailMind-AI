@@ -142,3 +142,8 @@ otebooks/day12_classical_nlp.ipynb\.
 ## Day 19: RAG Pipeline ? Grounded Q&A
 - Built `src/rag/rag_assistant.py` wiring the Day 18 persisted vector DB into a source-cited RAG pipeline with staff verification passages and out-of-scope abstention guardrails.
 - Replaced the Day 14 static chatbot in `src/service.py` with `RetailRAGAssistant` and added `notebooks/day19_rag_grounded_qa.ipynb`.
+
+## Day 20: Advanced RAG ? Hybrid Retrieval, Re-Ranking & RAGAS Evaluation
+- Built `src/rag/advanced_rag.py` combining BM25 lexical search + dense vector search via Reciprocal Rank Fusion (`RRF`) and Cross-Encoder re-ranking.
+- Evaluated against the Day 19 baseline on a curated Q&A set using RAGAS metrics (`faithfulness`, `answer_relevancy`, `context_precision`) and locked the optimal config to `models/vector_db/locked_rag_config.json`.
+- Promoted `AdvancedHybridRAGAssistant` into `src/service.py` and added `notebooks/day20_advanced_rag_eval.ipynb`, completing Phase 3.

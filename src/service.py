@@ -3,11 +3,11 @@ from src.creative.marketing_generator import MarketingImageGenerator
 from src.creative.variation_video_studio import VariationAndVideoStudio
 from src.multimodal.voice_and_clip import TTSVoiceEngine, CLIPMultimodalSearch
 from src.rag.vector_store import RetailVectorStore
-from src.rag.rag_assistant import RetailRAGAssistant
+from src.rag.advanced_rag import AdvancedHybridRAGAssistant
 
 
 class RetailMindPlatformService:
-    """Unified Enterprise Platform Service (Day 19: Grounded RAG Assistant Replaces Ungrounded Chatbot)."""
+    """Unified Enterprise Platform Service (Phase 3 Complete ? Day 20 Locked Hybrid Re-Ranked RAG)."""
 
     def __init__(self):
         self.summarizer = ReviewThemeSummarizer()
@@ -18,7 +18,7 @@ class RetailMindPlatformService:
         self.vector_store = RetailVectorStore()
         if not self.vector_store.load():
             self.vector_store.build_and_persist()
-        self.rag_assistant = RetailRAGAssistant()
+        self.rag_assistant = AdvancedHybridRAGAssistant()
 
     def ask_grounded_assistant(self, question: str, doc_type: str = None) -> dict:
         return self.rag_assistant.ask(question, doc_type=doc_type)
@@ -38,10 +38,9 @@ class RetailMindPlatformService:
 
 if __name__ == "__main__":
     service = RetailMindPlatformService()
-    print("[ACTIVE SERVICE] RetailMind AI ? Day 19 Grounded RAG Q&A Live\n")
+    print("[ACTIVE SERVICE] RetailMind AI ? Phase 3 Complete (Day 20 Hybrid + Cross-Encoder RAG Live)\n")
 
-    resp = service.ask_grounded_assistant("What happens if a package has no carrier scan for over 7 business days?")
+    resp = service.ask_grounded_assistant("What is the SKU and battery life of the Pulse ANC Earbuds?")
     print("Question :", resp["question"])
     print("Citations:", resp["citations"])
     print("Answer   :", resp["answer"])
-    print("Passages :", len(resp["supporting_passages"]), "verified chunks returned for staff inspection.")
