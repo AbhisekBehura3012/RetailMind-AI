@@ -4,10 +4,11 @@ from src.creative.variation_video_studio import VariationAndVideoStudio
 from src.multimodal.voice_and_clip import TTSVoiceEngine, CLIPMultimodalSearch
 from src.rag.vector_store import RetailVectorStore
 from src.rag.advanced_rag import AdvancedHybridRAGAssistant
+from src.agents.action_agent import RetailActionAgent
 
 
 class RetailMindPlatformService:
-    """Unified Enterprise Platform Service (Phase 3 Complete ? Day 20 Locked Hybrid Re-Ranked RAG)."""
+    """Unified Enterprise Platform Service (Day 21: Tool-Using Operational Agent + Hybrid RAG)."""
 
     def __init__(self):
         self.summarizer = ReviewThemeSummarizer()
@@ -19,28 +20,31 @@ class RetailMindPlatformService:
         if not self.vector_store.load():
             self.vector_store.build_and_persist()
         self.rag_assistant = AdvancedHybridRAGAssistant()
+        self.action_agent = RetailActionAgent()
+
+    def handle_customer_request(self, query: str) -> dict:
+        return self.action_agent.run(query)
 
     def ask_grounded_assistant(self, question: str, doc_type: str = None) -> dict:
         return self.rag_assistant.ask(question, doc_type=doc_type)
 
     def ask_support_with_voice(self, question: str) -> dict:
-        rag_result = self.rag_assistant.ask(question)
-        audio_meta = self.voice_engine.speak_reply(rag_result["answer"], tag="rag_voice")
+        agent_res = self.action_agent.run(question)
+        audio_meta = self.voice_engine.speak_reply(agent_res["response"], tag="agent_voice")
         return {
-            **rag_result,
+            **agent_res,
             "audio_path": audio_meta["audio_path"],
             "tts_engine": audio_meta["engine"]
         }
 
-    def search_catalog_text(self, query: str, top_k: int = 2) -> list[dict]:
-        return self.multimodal_search.search_by_text(query, top_k=top_k)
-
 
 if __name__ == "__main__":
     service = RetailMindPlatformService()
-    print("[ACTIVE SERVICE] RetailMind AI ? Phase 3 Complete (Day 20 Hybrid + Cross-Encoder RAG Live)\n")
-
-    resp = service.ask_grounded_assistant("What is the SKU and battery life of the Pulse ANC Earbuds?")
-    print("Question :", resp["question"])
-    print("Citations:", resp["citations"])
-    print("Answer   :", resp["answer"])
+    print("[ACTIVE SERVICE] RetailMind AI ? Phase 4 Started (Day 21 Tool-Using Action Agent Live)")
+    out = service.handle_customer_request(
+        "Where is order 536381, is RM-AUD-001 in stock, and what is your 30-day return policy?"
+    )
+    print("Query        :", out["query"])
+    print("Tools Called :", out["tools_invoked"])
+    print("RAG Citations:", out["rag_citations"])
+    print("Response     :", out["response"])

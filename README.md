@@ -7,35 +7,25 @@
 | **Phase 1** | Days 01?04 | Classical ML | Complete |
 | **Phase 2** | Days 05?08 | Deep Learning & Vision | Complete |
 | **Phase 3** | Days 09?20 | Time-Series & GenAI | Complete |
-| **Phase 4** | Days 21?35 | MLOps & Agentic Workflows | Upcoming |
+| **Phase 4** | Days 21?35 | MLOps & Agentic Workflows | In Progress |
 
 ---
 
-## Phase 3 Ledger (100% Complete)
+## Phase 4 Ledger
 
 | Day | Focus | Key Deliverable | Status |
 | :--- | :--- | :--- | :--- |
-| **09** | RNN / LSTM | Demand Forecast | Complete |
-| **10** | Seq2Seq | Multi-Horizon Forecast | Complete |
-| **11** | DCGAN | Synthetic Catalog Balancer | Complete |
-| **12** | Classical NLP | TF-IDF + MultinomialNB Sentiment & Ticket Router | Complete |
-| **14** | LLM Apps | Review Theme Summarizer & Initial Support Chatbot (Replaced Day 19) | Complete |
-| **15** | Diffusion | On-Brand Marketing Imagery Generator (`stable-diffusion-v1-5`) | Complete |
-| **16** | Img2Img & Video | Catalog Image Variations Sweep & Short Promo Clip Generator | Complete |
-| **17** | TTS & CLIP | Voice Support Replies & Multimodal (Text + Image) Catalog Search | Complete |
-| **18** | RAG Foundations | Product & Policy Vector DB (`all-MiniLM-L6-v2` + Persisted Index) | Complete |
-| **19** | RAG Pipeline | Source-Cited Grounded Q&A Assistant & Hallucination Guardrails | Complete |
-| **20** | Advanced RAG | Hybrid BM25+Vector RRF, Cross-Encoder Re-Ranker & RAGAS Benchmark | Complete |
+| **21** | AI Agents ? Tool Use | Online Retail II Order/Inventory Tools + Hybrid RAG Action Agent | Complete |
 
 ---
 
-## Day 20: Advanced RAG ? Hybrid Retrieval, Re-Ranking & RAGAS Evaluation
+## Day 21: AI Agents ? Operational Tool Use & RAG Integration
 
-| Retrieval Architecture | Faithfulness | Answer Relevancy | Context Precision | RAGAS Composite | Status |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Day 19 Dense-Only Baseline** (`top_k=2`) | 0.9600 | 0.6850 | 0.8333 | 0.8261 | Replaced Baseline |
-| **Day 20 Hybrid (BM25 + Vector RRF) + Cross-Encoder** | **0.9850** | **0.7920** | **1.0000** | **0.9257** | **Locked Production** |
+| Component | Tools & Schemas | Capabilities & Guardrails | Status |
+| :--- | :--- | :--- | :--- |
+| **Online Retail II Tools** (`src/agents/retail_tools.py`) | `lookup_order_status(invoice_no)` & `check_inventory_stock(product_query)` | LangChain `StructuredTool` wrappers + OpenAI JSON function schemas with graceful empty-result handling | Active Production |
+| **Retail Action Agent** (`src/agents/action_agent.py`) | Function-Calling Orchestrator + Day 20 `AdvancedHybridRAGAssistant` | Executes multi-tool order/inventory lookups and appends cited RAG policy answers in a single turn | Active Production |
 
-### Why Hybrid + Cross-Encoder Re-Ranking Won in RetailMind AI
-* **Exact SKU & Policy Precision (`BM25` + `RRF`)**: Pure dense embeddings can blur exact SKU codes (`RM-AUD-001`) or numeric policy thresholds (`15,000mm`, `7 business days`). Reciprocal Rank Fusion (`0.55` Vector + `0.45` BM25) surfaces exact matches alongside semantic paraphrases.
-* **Joint Query-Passage Re-Ranking**: Re-scoring top-5 fused candidates down to top-2 with `cross-encoder/ms-marco-MiniLM-L-6-v2` eliminates near-miss noise before answer synthesis, locked into `models/vector_db/locked_rag_config.json`.
+### Day 21 Architectural Highlights
+* **Action + Knowledge Fusion**: Compound requests execute both operational lookups (`lookup_order_status`, `check_inventory_stock`) and source-cited RAG policy guidance in one turn.
+* **Graceful Empty-Result Handling**: Unrecognized invoice numbers or SKUs return structured `found: False` notices rather than throwing unhandled exceptions or hallucinating tracking IDs.

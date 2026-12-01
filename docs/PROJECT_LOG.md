@@ -147,3 +147,8 @@ otebooks/day12_classical_nlp.ipynb\.
 - Built `src/rag/advanced_rag.py` combining BM25 lexical search + dense vector search via Reciprocal Rank Fusion (`RRF`) and Cross-Encoder re-ranking.
 - Evaluated against the Day 19 baseline on a curated Q&A set using RAGAS metrics (`faithfulness`, `answer_relevancy`, `context_precision`) and locked the optimal config to `models/vector_db/locked_rag_config.json`.
 - Promoted `AdvancedHybridRAGAssistant` into `src/service.py` and added `notebooks/day20_advanced_rag_eval.ipynb`, completing Phase 3.
+
+## Day 21: AI Agents ? Operational Tool Use
+- Built `src/agents/retail_tools.py` exposing Online Retail II order-status and inventory lookups as LangChain/OpenAI callable tools.
+- Built `src/agents/action_agent.py` supporting multi-tool function calling, empty-result guardrails, and handoff to the Day 20 Hybrid RAG assistant.
+- Exposed `handle_customer_request()` in `src/service.py` and added `notebooks/day21_agent_tool_use.ipynb`.
