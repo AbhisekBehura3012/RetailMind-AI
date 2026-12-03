@@ -152,3 +152,13 @@ otebooks/day12_classical_nlp.ipynb\.
 - Built `src/agents/retail_tools.py` exposing Online Retail II order-status and inventory lookups as LangChain/OpenAI callable tools.
 - Built `src/agents/action_agent.py` supporting multi-tool function calling, empty-result guardrails, and handoff to the Day 20 Hybrid RAG assistant.
 - Exposed `handle_customer_request()` in `src/service.py` and added `notebooks/day21_agent_tool_use.ipynb`.
+
+## Day 22: Multi-Agent Orchestration (Milestone)
+- Built `src/agents/multi_agent_graph.py` with a supervisor graph coordinating `order_agent`, `inventory_agent`, and `support_agent` over shared state.
+- Updated `src/service.py` and added `notebooks/day22_multi_agent_orchestration.ipynb`.
+
+
+## Day 22: Multi-Agent Orchestration (Milestone)
+- Built `src/agents/multi_agent_graph.py` with a supervisor graph coordinating `order_agent`, `inventory_agent`, and `support_agent` over shared state.
+- Updated `src/service.py` and added `notebooks/day22_multi_agent_orchestration.ipynb`.
+
