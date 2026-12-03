@@ -162,3 +162,8 @@ otebooks/day12_classical_nlp.ipynb\.
 - Built `src/agents/multi_agent_graph.py` with a supervisor graph coordinating `order_agent`, `inventory_agent`, and `support_agent` over shared state.
 - Updated `src/service.py` and added `notebooks/day22_multi_agent_orchestration.ipynb`.
 
+
+## Day 23: Fine-Tuning with LoRA
+- Built `src/assistant/lora_adapter.py` assembling relabeled `amazon_polarity` reviews and RetailMind transcripts into `data/lora_retail_instructions.jsonl`, training rank-8 LoRA adapters, and persisting weights to `models/lora_retail_adapter/`.
+- Integrated `generate_on_brand_reply()` into `src/service.py` and added `notebooks/day23_lora_finetuning.ipynb`.
+
